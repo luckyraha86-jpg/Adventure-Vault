@@ -1,0 +1,14 @@
+[
+    {
+        "quest_id": 1,
+        "title": "Dragon's Cave",
+        "description": "Explore the dragon's cave.",
+        "difficulty": "hard",
+        "reward_xp": 500,
+        "reward_gold": 250,
+        "assigned_hero": "lakha",
+        "status": "pending",
+        "created_at": "2026-12-14 21:37:22.529274",
+        "completed_at": null
+    }
+]
