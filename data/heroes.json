@@ -1,1 +1,41 @@
-[]
+[
+    {
+        "hero_id": "H001",
+        "name": "Lakha",
+        "hero_class": "warrior",
+        "age": 78,
+        "health": 85,
+        "attack": 100,
+        "defense": 200,
+        "level": 1,
+        "xp": 100,
+        "gold": 400,
+        "completed_quest_id": "Q001"
+    },
+    {
+        "hero_id": "H002",
+        "name": "Vidwan",
+        "hero_class": "mage",
+        "age": 67,
+        "health": 100,
+        "attack": 100,
+        "defense": 200,
+        "level": 1,
+        "xp": 0,
+        "gold": 100,
+        "completed_quest_id": "N/A"
+    },
+    {
+        "hero_id": "H003",
+        "name": "Naitik",
+        "hero_class": "archer",
+        "age": 45,
+        "health": 100,
+        "attack": 100,
+        "defense": 200,
+        "level": 1,
+        "xp": 0,
+        "gold": 100,
+        "completed_quest_id": "N/A"
+    }
+]

@@ -44,3 +44,33 @@ class Validator(DatabaseControl):
             return -5
         else:
             return 1
+
+    def check_items_input(self, item_data):
+        old_items = self.load_items()
+        heroes = self.load_heroes()
+
+        check1 = [
+            True
+            for item in old_items
+            if int(item["item_id"][1:]) == int(item_data["item_id"][1:])
+        ]
+
+        check2 = [
+            True
+            for hero in heroes
+            if int(hero["hero_id"][1:]) == item_data["hero_id"]
+        ]
+
+        if check1:
+            return -1 
+        elif item_data["item_type"] not in ["weapon", "armor", "consumable"]:
+            return -2
+        elif not check2:
+            return -3
+        elif item_data["quantity"] > 100:
+            return -4
+        elif item_data["hero_id"] == "":
+            return -5
+        else:
+            return 1
+# https://github.com/luckyraha86-jpg/Adventure-Vault.git

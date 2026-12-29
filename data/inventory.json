@@ -1,0 +1,10 @@
+[
+    {
+        "item_id": "I004",
+        "item_name": "prafal",
+        "item_type": "weapon",
+        "quantity": 2,
+        "value": 800,
+        "hero_id": 1
+    }
+]

@@ -1,22 +1,20 @@
-from Adventure_Vault.utilities.file_handler import DatabaseControl
 from Adventure_Vault.utilities.validators import Validator
+from colorama import Fore
 
-# hero_id = 0
 class Hero(Validator):
-    hero_id = 0
-    def __init__(self, name, hero_class, age, attack=100, defense=200, level=1, xp=0, health=100, gold=100):
-        # self.hero_id = Hero.hero_id
-        # self.name = name
-        # self.hero_class = hero_class
-        # self.age = age
-        # self.health = health
-        # self.attack = attack
-        # self.defense = defense
-        # self.level = level
-        # self.xp = xp 
-        # self.gold = gold
-        self.hero_data = {
-            "hero_id" : self.hero_id,
+    hero_id = 1
+    full_id = "H001"
+
+    def add_hero(self, name, hero_class, age, attack=100, defense=200, level=1, xp=0, health=100, gold=100):
+        if Hero.hero_id < 10:
+            Hero.full_id = f"H00{Hero.hero_id}"
+        elif Hero.hero_id >= 10 and Hero.hero_id < 100:
+            Hero.full_id = f"H0{Hero.hero_id}"
+        else:
+            Hero.full_id = f"H{Hero.hero_id}"
+
+        hero_data = {
+            "hero_id" : Hero.full_id,
             "name" : name,
             "hero_class" : hero_class,
             "age" : age,
@@ -26,25 +24,24 @@ class Hero(Validator):
             "level" : level,
             "xp" : xp,
             "gold" : gold,
-            "completed_quest_id" : None
+            "completed_quest_id" : "N/A"
         }
-        self.hero_id += 1
-    def save_hero(self):
-        old_data = self.load_heroes()
-        old_data.append(self.hero_data)
-        self.save_heroes(old_data)
 
-    def get_info(self):
-        validate = self.check_hero_inputs(self.hero_data)
+        Hero.hero_id += 1
+        
+        old_data = self.load_heroes()
+        validate = self.check_hero_inputs(hero_data)
+
         if validate == -1:
-            print("Hero name must not be empty.")
+            print(Fore.RED + "     Hero name must not be empty.")
         elif validate == -2:
-            print(f"The hero with ID: {self.hero_id - 1} already exists in the database.") 
+            print(Fore.RED + f"    The Hero with ID: {self.full_id} already exists in the database.") 
         elif validate == -3:
-            print(f"You choosed hero class: {self.hero_class} please choose one from this [Warrior, Mage, Archer]")
+            print(Fore.RED + f"    You choosed Hero class: {hero_class} please choose one from this (Warrior, Mage, Archer)")
         else:
-            self.save_hero()
-            print(f"The hero {self.hero_data['name']} is created successfully.")
+            old_data.append(hero_data)
+            self.save_heroes(old_data)
+            print(Fore.CYAN + f"     The Hero {hero_data['name']} is created successfully.")
 
     def delete_hero(self, id):
         old_data = self.load_heroes()
@@ -65,20 +62,10 @@ class Hero(Validator):
                 deleted = True
                 
         if deleted:
-            print(f"The hero with ID: {id} successfully deleted from the database.")
+            print(Fore.CYAN + f"     The hero with ID: {id} successfully deleted from the database.")
         else:
-            print(f"ID does not exists in the database.")
+            print(Fore.RED + f"     ID does not exists in the database.")
 
-name = "lakha"
-age = 90
-hero_class = "warrior"
-hero = Hero(name=name, hero_class=hero_class, age=age)
-hero.delete_hero(0)
-
-# name = "pratik"
-# age = 30
-# hero_class = "archer"
-# hero2 = Hero(name=name, hero_class=hero_class, age=age)
-# hero2.get_info()
-
-# python -m Adventure_Vault.managers.hero_managers
+    def show_all_heroes(self):
+        heroes = self.load_heroes()
+        return heroes

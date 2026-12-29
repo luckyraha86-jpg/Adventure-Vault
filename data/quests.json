@@ -1,14 +1,38 @@
 [
     {
-        "quest_id": 1,
-        "title": "Dragon's Cave",
-        "description": "Explore the dragon's cave.",
-        "difficulty": "hard",
-        "reward_xp": 500,
-        "reward_gold": 250,
-        "assigned_hero": "lakha",
+        "quest_id": "Q001",
+        "title": "treasure",
+        "description": "steel treasure",
+        "difficulty": "easy",
+        "reward_xp": 100,
+        "reward_gold": 200,
+        "assigned_hero": "Lakha",
         "status": "pending",
-        "created_at": "2026-12-14 21:37:22.529274",
+        "created_at": "25/12/2026",
+        "completed_at": null
+    },
+    {
+        "quest_id": "Q002",
+        "title": "hatch",
+        "description": "hatch the egg",
+        "difficulty": "hard",
+        "reward_xp": 300,
+        "reward_gold": 600,
+        "assigned_hero": "Vidwan",
+        "status": "pending",
+        "created_at": "25/12/2026",
+        "completed_at": null
+    },
+    {
+        "quest_id": "Q003",
+        "title": "kill dragon",
+        "description": "you need to kill the dragon",
+        "difficulty": "medium",
+        "reward_xp": 500,
+        "reward_gold": 1000,
+        "assigned_hero": "Naitik",
+        "status": "pending",
+        "created_at": "25/12/2026",
         "completed_at": null
     }
 ]
