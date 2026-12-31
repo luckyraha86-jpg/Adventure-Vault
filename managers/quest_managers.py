@@ -7,9 +7,17 @@ class Quest(Validator):
     full_id = "Q001"
 
     def add_quest(self, title, description, difficulty, reward_xp, reward_gold, assigned_hero, status="pending"):
+        old_quests = self.load_quests()
+        ids = [
+                int(quest["quest_id"][1:])
+                for quest in old_quests
+        ]
+
+        Quest.quest_id = max(ids) + 1
+
         if Quest.quest_id < 10:
             Quest.full_id = f"Q00{Quest.quest_id}"
-        elif Quest.quest_id >= 10 and Quest.hero_id < 100:
+        elif Quest.quest_id >= 10 and Quest.quest_id < 100:
             Quest.full_id = f"Q0{Quest.quest_id}"
         else:
             Quest.full_id = f"Q{Quest.quest_id}"
@@ -23,13 +31,12 @@ class Quest(Validator):
             "reward_gold" : reward_gold,
             "assigned_hero" : assigned_hero,
             "status" : status,
-            "created_at" : str(datetime.strftime(datetime.today(), "%d/%m/%Y")),
+            "created_at" : str(datetime.strftime(datetime.today(), "%Y-%m-%d")),
             "completed_at" : "N/A"
         }
 
         Quest.quest_id += 1
         
-        old_quests = self.load_quests()
         validate = self.check_quests_input(self.quest_data)
 
         if validate == -1:
@@ -42,6 +49,8 @@ class Quest(Validator):
             print(Fore.RED + "     The ID of the quest is already exists in the database.")
         elif validate == -5:
             print(Fore.RED + "     The quest always assigns with existing heroes.")
+        elif validate == -6:
+            print(Fore.RED + "     The reward xp or reward gold must not be negative")
         else:    
             old_quests.append(self.quest_data)
             self.save_quests(old_quests)
@@ -62,8 +71,6 @@ class Quest(Validator):
             if int(quest["quest_id"][1:]) == id:
                 if quest["status"] == "pending":
                     xp, gold = quest["reward_xp"], quest["reward_gold"]
-                    quest["status"] = "completed"
-                    quest["completed_at"] = str(datetime.strftime(datetime.today(), "%d/%m/%Y"))
                     for hero in heroes:
                         for item in items:
                             if quest["assigned_hero"] == hero["name"] and item["hero_id"] == hero["hero_id"]:
@@ -83,6 +90,8 @@ class Quest(Validator):
                                     hero["xp"] += xp
                                     hero["gold"] += gold
                                     hero["completed_quest_id"] = id 
+                                    quest["status"] = "completed"
+                                    quest["completed_at"] = str(datetime.strftime(datetime.today(), "%d/%m/%Y"))
                                 break
 
                     self.save_heroes(heroes)
@@ -99,7 +108,7 @@ class Quest(Validator):
             if not death and has_inventory:
                 self.save_quests(quests)
                 self.save_items(items)
-                date = datetime.strftime(datetime.today(), "%d/%m/%Y")
+                date = datetime.strftime(datetime.today(), "%Y-%m-%d")
                 print(Fore.CYAN + f"     Quest successfully completed at {date}")
             elif not has_inventory:
                 print(Fore.RED + "      Hero does not has any inventory to do the quest")

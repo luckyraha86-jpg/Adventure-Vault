@@ -6,6 +6,14 @@ class Hero(Validator):
     full_id = "H001"
 
     def add_hero(self, name, hero_class, age, attack=100, defense=200, level=1, xp=0, health=100, gold=100):
+        old_data = self.load_heroes()
+        ids = [
+            int(hero["hero_id"][1:])
+            for hero in old_data
+        ]
+
+        Hero.hero_id = max(ids) + 1
+
         if Hero.hero_id < 10:
             Hero.full_id = f"H00{Hero.hero_id}"
         elif Hero.hero_id >= 10 and Hero.hero_id < 100:
@@ -29,7 +37,6 @@ class Hero(Validator):
 
         Hero.hero_id += 1
         
-        old_data = self.load_heroes()
         validate = self.check_hero_inputs(hero_data)
 
         if validate == -1:
@@ -38,6 +45,8 @@ class Hero(Validator):
             print(Fore.RED + f"    The Hero with ID: {self.full_id} already exists in the database.") 
         elif validate == -3:
             print(Fore.RED + f"    You choosed Hero class: {hero_class} please choose one from this (Warrior, Mage, Archer)")
+        elif validate == -4:
+            print(Fore.RED + "    Hero age must not be equal or less than 5")
         else:
             old_data.append(hero_data)
             self.save_heroes(old_data)
@@ -49,11 +58,10 @@ class Hero(Validator):
         quests = self.load_quests()
         for hero in old_data:
             if hero["hero_id"] == id:
-                if hero["completed_quest_id"] != None:
+                if hero["completed_quest_id"] != "N/A":
                     for quest in quests:
-                        if hero["completed_quest_id"] == quest["quest_id"]:
-                            quest["status"] = "pending"
-                            quest["completed_at"] = None
+                        if hero["completed_quest_id"] == int(quest["quest_id"][1:]):
+                            quests.remove[quest]
                             self.save_quests(quests)
                             break     
 

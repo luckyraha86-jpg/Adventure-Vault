@@ -6,6 +6,14 @@ class Inventory(Validator):
     full_id = "I001"
 
     def add_item(self, item_name, item_type, quantity, value, hero_id):
+        old_items = self.load_items()
+        ids = [
+            int(item["item_id"][1:])
+            for item in old_items
+        ]
+
+        self.item_id = max(ids) + 1
+
         if Inventory.item_id < 10:
             Inventory.full_id = f"I00{Inventory.item_id}"
         elif Inventory.item_id >= 10 and Inventory.item_id < 100:
@@ -24,7 +32,6 @@ class Inventory(Validator):
 
         Inventory.item_id += 1
 
-        old_items = self.load_items()
         validate = self.check_items_input(self.item_data)
 
         if validate == -1:

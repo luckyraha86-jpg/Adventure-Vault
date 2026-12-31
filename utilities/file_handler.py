@@ -12,6 +12,7 @@ class DatabaseControl():
                 with open(FILENAME1, "r")as f:
                     data = json.load(f)
                     return data
+                
             return []
 
         except json.JSONDecodeError:

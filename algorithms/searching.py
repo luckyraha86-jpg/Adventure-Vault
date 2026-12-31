@@ -14,7 +14,7 @@ class SearchHeroes(DatabaseControl):
                 founded_hero.append(heroes[middle])
                 return founded_hero
             elif id > hero_id:
-                left += 1
+                left = middle + 1
             else:
                 right = middle - 1
 

@@ -27,16 +27,20 @@ class Statistics(SearchHeroes):
             for hero in heroes
         ]
 
-        a = {}
+        class_counts = {}
 
-        for classes in hero_classes:
-            if classes not in a:
-                a[classes] = []
-            a[classes].append(classes)
-            a[classes].append(len(a[classes]))
+        for hero_class in hero_classes:
+            if hero_class not in class_counts:
+                class_counts[hero_class] = 0
 
-        highest_xp_hero = self.highest_xp_hero()
+            class_counts[hero_class] += 1
             
+        most_popular_class = (
+            max(class_counts, key=class_counts.get)
+            if class_counts else "N/A"
+        )
+        highest_xp_hero = self.highest_xp_hero()
+        
         data = [{
             "total_heroes" : len(heroes),
             "total_quests" : len(quests),
@@ -47,12 +51,10 @@ class Statistics(SearchHeroes):
             {
             "highest_xp_hero" : highest_xp_hero[0]["name"],
             "total_gold_of_heroes" : total_gold_of_heroes,
-            "most_popular_class" : max(a)
+            "most_popular_class" : most_popular_class
             }
 
         ]
 
         return data
 
-
-# python -m Adventure_Vault.utilities.statistics

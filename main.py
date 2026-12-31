@@ -285,7 +285,7 @@ def main():
                     reward_gold = int(input(Fore.YELLOW + "     Enter the reward gold of the Quest: "))
                 except ValueError:
                     print(Fore.RED + "     Reward XP and Reward Gold must be integers")
-                assigned_hero = input(Fore.RED + "     Enter the hero that you want to assign in the Quest: ")
+                assigned_hero = input(Fore.YELLOW + "     Enter the hero that you want to assign in the Quest: ")
 
                 quest.add_quest(title=title, description=description, difficulty=difficulty, reward_xp=reward_xp, reward_gold=reward_gold, assigned_hero=assigned_hero)
 

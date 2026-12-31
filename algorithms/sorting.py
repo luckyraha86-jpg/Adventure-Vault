@@ -6,7 +6,7 @@ class SortHeroes(DatabaseControl):
         heroes = self.load_heroes()
 
         for i in range(len(heroes)):
-            for j in range(0, i):
+            for j in range(0, len(heroes) - i - 1):
                 if heroes[j]["xp"] < heroes[j+1]["xp"]:
                     heroes[j], heroes[j+1] = heroes[j+1], heroes[j]
 
@@ -16,7 +16,7 @@ class SortHeroes(DatabaseControl):
         heroes = self.load_heroes()
 
         for i in range(len(heroes)):
-            for j in range(0, i):
+            for j in range(0, len(heroes) - i - 1):
                 if heroes[j]["gold"] < heroes[j+1]["gold"]:
                     heroes[j], heroes[j+1]
 
@@ -99,10 +99,16 @@ class SortHeroes(DatabaseControl):
 class SortQuests(DatabaseControl):
     def sort_quest_difficulties(self):
             quests = self.load_quests()
-    
-            for i in range(len(quests)):#medium easy = easy medium, hard medium = medium hard, hard easy = easy hard
+
+            difficulty_order = {
+                "easy": 1,
+                "medium": 2,
+                "hard": 3
+            }
+            
+            for i in range(len(quests)):
                 for j in range(0, i):
-                    if quests[j]["difficulty"] == "hard" and quests[j+1]["difficulty"] == "medium" or quests[j]["difficulty"] == "hard" and quests[j+1]["difficulty"] == "easy" or quests[j]["difficulty"] == "medium" and quests[j+1]["difficulty"] == "easy":
+                    if difficulty_order[quests[j]["difficulty"]] > difficulty_order[quests[j+1]["difficulty"]]:
                         quests[j], quests[j+1] = quests[j+1], quests[j]
     
             return quests
